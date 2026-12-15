@@ -53,6 +53,9 @@ db.version(5).stores({ templates: 'id', photos: 'id, date' })
 // Version 6 : le planning par jour devient une liste de séances, avec des jours facultatifs
 db.version(6).stores({}).upgrade(tx => absorbPlans(n => tx.table(n)))
 
+// Version 7 : nouveaux exercices au catalogue. Même fusion qu'à la version 3 pour les exercices créés sous le même nom.
+db.version(7).stores({}).upgrade(tx => mergeIntoCatalog(n => tx.table(n)))
+
 export async function mergeIntoCatalog(table: (name: string) => Table) {
   const map = new Map<string, string>()
   for (const e of (await table('exercises').toArray()) as Exercise[]) {

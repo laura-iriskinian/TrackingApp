@@ -20,6 +20,11 @@ describe('catalogue et fiches', () => {
     }
   })
 
+  it('montre le côté de la hanche pour les abducteurs et l’intérieur des cuisses pour les adducteurs', () => {
+    expect(byId.get('abducteurs-machine')!.primary).toEqual(['abductors'])
+    expect(byId.get('adducteurs-machine')!.primary).toEqual(['adductors'])
+  })
+
   it('a une fiche pour chaque exercice, et aucune fiche orpheline', () => {
     for (const e of CATALOG) {
       const g = GUIDES[e.id]

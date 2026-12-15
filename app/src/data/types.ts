@@ -4,6 +4,7 @@
 export type Muscle =
   | 'pecs' | 'delts' | 'biceps' | 'triceps' | 'forearms' | 'abs' | 'obliques'
   | 'quads' | 'calves' | 'traps' | 'lats' | 'lowback' | 'glutes' | 'hams'
+  | 'abductors' | 'adductors' // moyen fessier (côté de la hanche), intérieur de la cuisse
 
 export type ExerciseKind = 'strength' | 'cardio'
 

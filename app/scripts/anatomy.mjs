@@ -20,8 +20,12 @@ const outline = (f, side) => {
 const MAP = {
   chest: 'pecs', deltoids: 'delts', biceps: 'biceps', triceps: 'triceps', forearm: 'forearms', abs: 'abs', obliques: 'obliques',
   quadriceps: 'quads', calves: 'calves', trapezius: 'traps', 'upper-back': 'lats', 'lower-back': 'lowback', gluteal: 'glutes', hamstring: 'hams',
-  adductors: '', tibialis: '', knees: '-', ankles: '-', feet: '-', hands: '-', head: '-', neck: '-', hair: '-',
+  adductors: 'adductors', tibialis: '', knees: '-', ankles: '-', feet: '-', hands: '-', head: '-', neck: '-', hair: '-',
 }
+
+// Le paquet dessine le fessier en deux morceaux de chaque côté : le petit, en haut et sur le côté de la hanche,
+// est le moyen fessier (muscle des abducteurs). Numéros de ses tracés dans la liste « gluteal » de chaque silhouette.
+const MEDIUS = { bodyBack: [0, 2], bodyFemaleBack: [0, 3] }
 
 const fig = (file, wrapper, side, viewBox) => {
   const g = new Map()
@@ -30,7 +34,10 @@ const fig = (file, wrapper, side, viewBox) => {
     if (!p.paths.length) throw new Error('aucun tracé pour ' + p.slug)
     const k = MAP[p.slug]
     // tracés gardés séparés : certains commencent par « m » relatif et ne peuvent pas être mis bout à bout
-    g.set(k, [...(g.get(k) ?? []), ...p.paths])
+    if (p.slug === 'gluteal' && MEDIUS[file]) {
+      g.set('glutes', p.paths.filter((_, i) => !MEDIUS[file].includes(i)))
+      g.set('abductors', p.paths.filter((_, i) => MEDIUS[file].includes(i)))
+    } else g.set(k, [...(g.get(k) ?? []), ...p.paths])
   }
   return { viewBox, outline: outline(wrapper, side), parts: [...g] }
 }
@@ -44,7 +51,7 @@ const head = `// Silhouettes anatomiques (face et dos, homme et femme).
 // Tracés issus de react-native-body-highlighter 3.2.0, licence MIT, Copyright (c) 2022 ELABBASSI Hicham.
 // Texte complet de la licence : app/licences/body-highlighter.txt
 // Fichier généré par scripts/anatomy.mjs : ne pas modifier à la main.
-// Clé de chaque partie : un muscle NextRep, '' pour un muscle non suivi, '-' pour le reste du corps.
+// Clé de chaque partie : un muscle NextRep, '' pour un muscle non suivi (jambier antérieur), '-' pour le reste du corps.
 
 export interface Figure { viewBox: string; outline: string; parts: [string, string[]][] }
 

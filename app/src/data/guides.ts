@@ -68,7 +68,7 @@ export const GUIDES: Record<string, Guide> = {
   },
   'ecartes-halteres': {
     how: [
-      'Allongé sur un banc plat, haltères au-dessus de la poitrine, paumes face à face.',
+      'Allongé sur un banc plat, haltères au-dessus de la poitrine, paumes face à face, pieds à plat.',
       'Coudes légèrement fléchis, ouvre les bras en arc de cercle.',
       'Descends jusqu’à sentir l’étirement des pectoraux, pas plus bas que le banc.',
       'Remonte en refermant l’arc, comme pour serrer un arbre.',
@@ -156,7 +156,7 @@ export const GUIDES: Record<string, Guide> = {
     how: [
       'Assieds-toi face à la poulie, pieds calés, genoux légèrement fléchis.',
       'Dos droit, prends la poignée bras tendus.',
-      'Tire la poignée vers le nombril en serrant les omoplates.',
+      'Tire la poignée vers le bas des côtes en serrant les omoplates.',
       'Reviens lentement en laissant les épaules s’avancer un peu.',
     ],
     mistakes: ['Se balancer d’avant en arrière.', 'Arrondir le dos.'],
@@ -197,6 +197,15 @@ export const GUIDES: Record<string, Guide> = {
     ],
     mistakes: ['Laisser les hanches tomber.', 'Tirer avec le cou.'],
     tip: 'Plus ton corps est vertical, plus c’est facile.',
+  },
+  'tirage-vertical-serre': {
+    how: [
+      'Assieds-toi, cuisses calées sous les boudins.',
+      'Prends la poignée triangle ou la barre, mains rapprochées.',
+      'Tire vers le haut de la poitrine en ramenant les coudes le long du corps.',
+      'Remonte lentement jusqu’aux bras tendus.',
+    ],
+    mistakes: ['Se pencher très en arrière pour aider.', 'Tirer avec les bras plutôt qu’avec le dos.'],
   },
   'pull-over-poulie': {
     how: [
@@ -378,10 +387,22 @@ export const GUIDES: Record<string, Guide> = {
   'abducteurs-machine': {
     how: [
       'Assieds-toi, dos calé, les coussins contre l’extérieur des genoux.',
-      'Écarte les jambes en contrôlant.',
-      'Tiens une seconde, puis reviens lentement.',
+      'Écarte les jambes en contrôlant, sans décoller le bassin du siège.',
+      'Tiens une seconde, jambes ouvertes.',
+      'Reviens lentement, sans laisser les poids se toucher.',
     ],
-    mistakes: ['Laisser claquer les poids au retour.', 'Se pencher en avant et en arrière.'],
+    mistakes: ['Laisser claquer les poids au retour.', 'Se balancer d’avant en arrière pour ouvrir plus grand.', 'Prendre si lourd que le mouvement devient très court.'],
+    tip: 'Il travaille le côté de la hanche (moyen fessier), pas l’intérieur des cuisses : pour l’intérieur, c’est la machine à adducteurs.',
+  },
+  'adducteurs-machine': {
+    how: [
+      'Assieds-toi, dos calé, les coussins contre l’intérieur des genoux.',
+      'Règle l’ouverture de départ pour sentir un léger étirement, sans douleur.',
+      'Serre les jambes l’une contre l’autre en contrôlant.',
+      'Reviens lentement jusqu’à la position de départ.',
+    ],
+    mistakes: ['Ouvrir trop grand au départ et tirer sur l’aine.', 'Laisser revenir les jambes d’un coup.'],
+    tip: 'Il travaille l’intérieur des cuisses.',
   },
   'extension-hanche-poulie': {
     how: [
@@ -391,6 +412,113 @@ export const GUIDES: Record<string, Guide> = {
       'Reviens lentement, puis change de jambe.',
     ],
     mistakes: ['Cambrer le dos pour monter plus haut.', 'Balancer la jambe.'],
+  },
+  'squat-sumo': {
+    how: [
+      'Pieds bien plus larges que les épaules, pointes tournées vers l’extérieur.',
+      'Tiens un haltère à deux mains, bras tendus entre les jambes.',
+      'Descends en gardant le buste droit et les genoux dans l’axe des pieds.',
+      'Remonte en poussant dans les talons et en serrant les fessiers.',
+    ],
+    mistakes: ['Laisser les genoux rentrer vers l’intérieur.', 'Pencher le buste en avant.'],
+    tip: 'Les pieds écartés font davantage travailler l’intérieur des cuisses.',
+  },
+  'souleve-de-terre-sumo': {
+    how: [
+      'Pieds très écartés, pointes vers l’extérieur, tibias près de la barre.',
+      'Prends la barre bras tendus, mains entre les jambes, à largeur d’épaules.',
+      'Dos plat, poitrine sortie, pousse les genoux vers l’extérieur et pousse dans le sol.',
+      'Redresse-toi en gardant la barre contre les jambes, puis redescends en contrôlant.',
+    ],
+    mistakes: ['Arrondir le dos.', 'Laisser les genoux rentrer vers l’intérieur.', 'Monter les hanches avant la barre.'],
+    tip: 'Apprends le geste avec une charge légère avant d’augmenter.',
+  },
+  'fentes-arriere': {
+    how: [
+      'Debout, pieds à largeur de hanches.',
+      'Fais un grand pas en arrière et descends jusqu’à ce que le genou arrière frôle le sol.',
+      'Le genou avant reste au-dessus du pied, buste droit.',
+      'Pousse sur le talon avant pour revenir, puis change de jambe.',
+    ],
+    mistakes: ['Pas trop court, qui fait avancer le genou avant.', 'Pencher le buste en avant.'],
+    tip: 'Plus facile pour les genoux que la fente avant. Ajoute des haltères quand c’est facile.',
+  },
+  'fentes-laterales': {
+    how: [
+      'Debout, pieds joints.',
+      'Fais un grand pas sur le côté et plie la jambe qui avance, l’autre reste tendue.',
+      'Recule les fesses, buste droit, pied à plat.',
+      'Pousse sur la jambe pliée pour revenir, puis change de côté.',
+    ],
+    mistakes: ['Laisser le genou dépasser loin devant le pied.', 'Décoller le talon de la jambe pliée.'],
+    tip: 'Tu sens l’étirement à l’intérieur de la cuisse tendue.',
+  },
+  'souleve-de-terre-roumain-halteres': {
+    how: [
+      'Debout, un haltère dans chaque main devant les cuisses, genoux légèrement fléchis.',
+      'Recule les hanches et descends les haltères le long des jambes, dos plat.',
+      'Arrête-toi quand tu sens l’étirement à l’arrière des cuisses.',
+      'Remonte en poussant les hanches vers l’avant.',
+    ],
+    mistakes: ['Arrondir le dos pour descendre plus bas.', 'Éloigner les haltères des jambes.'],
+  },
+  'good-morning': {
+    how: [
+      'Barre posée sur le haut du dos, comme pour un squat, pieds à largeur de hanches.',
+      'Genoux légèrement fléchis, ventre serré.',
+      'Recule les hanches et penche le buste, dos plat, jusqu’à sentir l’étirement à l’arrière des cuisses.',
+      'Remonte en poussant les hanches vers l’avant.',
+    ],
+    mistakes: ['Arrondir le dos.', 'Prendre lourd trop tôt.', 'Plier les genoux comme pour un squat.'],
+    tip: 'Commence avec une barre à vide.',
+  },
+  'leg-curl-assis': {
+    how: [
+      'Règle la machine pour que le genou soit aligné avec l’axe.',
+      'Le boudin du bas repose juste au-dessus des talons, celui du haut bloque les cuisses.',
+      'Plie les jambes au maximum en ramenant les talons sous le siège.',
+      'Reviens lentement.',
+    ],
+    mistakes: ['Décoller les cuisses du siège.', 'Laisser retomber la charge.'],
+  },
+  'pont-fessier-une-jambe': {
+    how: [
+      'Allongé sur le dos, un pied à plat près des fesses, l’autre jambe tendue en l’air.',
+      'Pousse dans le talon au sol pour monter les hanches.',
+      'Garde le bassin bien horizontal, serre le fessier une seconde en haut.',
+      'Redescends doucement, puis change de jambe.',
+    ],
+    mistakes: ['Laisser le bassin pencher d’un côté.', 'Cambrer le dos au lieu de serrer le fessier.'],
+  },
+  'kickback-fessier': {
+    how: [
+      'À quatre pattes, mains sous les épaules, genoux sous les hanches.',
+      'Garde le genou plié à 90° et pousse le talon vers le plafond.',
+      'Monte jusqu’à ce que la cuisse soit dans l’alignement du dos.',
+      'Redescends lentement, puis change de jambe.',
+    ],
+    mistakes: ['Cambrer le dos pour monter plus haut.', 'Tourner le bassin.'],
+    tip: 'Tu peux ajouter une chevillère lestée.',
+  },
+  'abduction-hanche-poulie': {
+    how: [
+      'De profil à la poulie basse, attache la sangle à la cheville la plus éloignée de la poulie.',
+      'Tiens-toi à la machine, buste droit.',
+      'Écarte la jambe sur le côté, pointe de pied vers l’avant.',
+      'Reviens lentement, puis change de jambe.',
+    ],
+    mistakes: ['Pencher le buste pour monter plus haut.', 'Tourner la pointe du pied vers le haut.'],
+    tip: 'Il travaille le côté de la hanche (moyen fessier).',
+  },
+  'abduction-allonge': {
+    how: [
+      'Allongé sur le côté, tête posée sur le bras, jambes tendues l’une sur l’autre.',
+      'Monte la jambe du dessus, tendue, pointe de pied vers l’avant.',
+      'Arrête-toi un peu au-dessus de la hanche, sans basculer le bassin.',
+      'Redescends lentement, puis change de côté.',
+    ],
+    mistakes: ['Basculer le bassin vers l’arrière.', 'Monter trop haut en tournant le pied vers le plafond.'],
+    tip: 'Il travaille le côté de la hanche (moyen fessier). Ajoute une chevillère lestée quand c’est facile.',
   },
   'mollets-debout': {
     how: [
@@ -408,6 +536,7 @@ export const GUIDES: Record<string, Guide> = {
       'Monte le plus haut possible, tiens une seconde.',
     ],
     mistakes: ['Faire rebondir.', 'Aller trop vite.'],
+    tip: 'Genoux pliés, c’est surtout le muscle profond du mollet (soléaire) qui travaille.',
   },
 
   // Épaules
@@ -448,6 +577,24 @@ export const GUIDES: Record<string, Guide> = {
     mistakes: ['Prendre trop lourd et donner de l’élan.', 'Hausser les épaules vers les oreilles.', 'Monter les mains plus haut que les coudes.'],
     tip: 'Un exercice où une charge légère suffit.',
   },
+  'developpe-arnold': {
+    how: [
+      'Assis sur un banc à dossier droit, haltères devant le visage, paumes vers toi.',
+      'Pousse les haltères vers le haut en tournant les poignets.',
+      'En haut, les paumes sont tournées vers l’avant.',
+      'Redescends en faisant le chemin inverse.',
+    ],
+    mistakes: ['Décoller le dos du dossier.', 'Aller trop vite et perdre la rotation.'],
+  },
+  'elevations-laterales-machine': {
+    how: [
+      'Règle le siège pour que l’axe de la machine soit à hauteur des épaules.',
+      'Coudes contre les coussins.',
+      'Monte les bras sur les côtés jusqu’à hauteur des épaules.',
+      'Redescends lentement.',
+    ],
+    mistakes: ['Hausser les épaules vers les oreilles.', 'Laisser retomber la charge.'],
+  },
   'elevations-laterales-poulie': {
     how: [
       'De profil à la poulie basse, la poignée dans la main la plus éloignée.',
@@ -459,10 +606,10 @@ export const GUIDES: Record<string, Guide> = {
   'elevations-frontales': {
     how: [
       'Debout, haltères devant les cuisses.',
-      'Monte un ou les deux bras devant toi jusqu’à hauteur des yeux.',
+      'Monte un ou les deux bras devant toi jusqu’à hauteur des épaules.',
       'Redescends lentement.',
     ],
-    mistakes: ['Se balancer.', 'Monter trop haut.'],
+    mistakes: ['Se balancer.', 'Monter au-dessus des épaules.'],
   },
   oiseau: {
     how: [
@@ -471,7 +618,7 @@ export const GUIDES: Record<string, Guide> = {
       'Ouvre les bras sur les côtés jusqu’à hauteur des épaules.',
       'Redescends lentement.',
     ],
-    mistakes: ['Se redresser pendant le mouvement.', 'Serrer les omoplates au lieu de travailler l’arrière des épaules.'],
+    mistakes: ['Se redresser pendant le mouvement.', 'Serrer fort les omoplates : c’est l’arrière des épaules qui doit travailler.'],
   },
   'oiseau-machine': {
     how: [
@@ -523,6 +670,25 @@ export const GUIDES: Record<string, Guide> = {
       'Redescends lentement.',
     ],
     mistakes: ['Avancer les coudes.', 'Donner de l’élan avec le dos.'],
+  },
+  'curl-concentre': {
+    how: [
+      'Assis au bord d’un banc, jambes écartées, un haltère en main.',
+      'Cale l’arrière du bras contre l’intérieur de la cuisse.',
+      'Monte l’haltère vers l’épaule sans bouger le bras.',
+      'Redescends lentement jusqu’au bras tendu, puis change de côté.',
+    ],
+    mistakes: ['Décoller le bras de la cuisse.', 'Tourner le buste pour aider.'],
+  },
+  'curl-incline': {
+    how: [
+      'Sur un banc incliné à 45°, dos bien calé, un haltère dans chaque main, bras tendus vers le sol.',
+      'Paumes vers l’avant, coudes immobiles.',
+      'Monte les haltères vers les épaules.',
+      'Redescends lentement jusqu’aux bras tendus.',
+    ],
+    mistakes: ['Avancer les coudes.', 'Décoller les épaules du dossier.'],
+    tip: 'Prends plus léger qu’au curl debout : le biceps est plus étiré.',
   },
   'curl-pupitre': {
     how: [
@@ -585,6 +751,16 @@ export const GUIDES: Record<string, Guide> = {
     ],
     mistakes: ['Laisser tomber le coude.', 'Balancer l’haltère.'],
   },
+  'pompes-diamant': {
+    how: [
+      'En position de pompe, mains rapprochées sous la poitrine.',
+      'Corps gainé de la tête aux pieds.',
+      'Descends en gardant les coudes le long du corps.',
+      'Pousse pour remonter.',
+    ],
+    mistakes: ['Écarter les coudes sur les côtés.', 'Laisser le bassin s’affaisser.'],
+    tip: 'Trop dur ? Fais-les sur les genoux.',
+  },
   'dips-banc': {
     how: [
       'Mains sur le bord d’un banc derrière toi, jambes tendues ou pliées devant.',
@@ -633,11 +809,13 @@ export const GUIDES: Record<string, Guide> = {
   },
   'releve-de-jambes': {
     how: [
-      'Allongé sur le dos, mains sous les fesses, ou suspendu à une barre.',
-      'Monte les jambes tendues ou pliées en gardant le bas du dos au sol.',
-      'Redescends lentement sans toucher le sol.',
+      'Allongé sur le dos, bras le long du corps ou mains sous les fesses.',
+      'Plaque le bas du dos au sol.',
+      'Monte les jambes tendues ou pliées jusqu’à la verticale.',
+      'Redescends lentement sans toucher le sol, le bas du dos toujours plaqué.',
     ],
-    mistakes: ['Cambrer le dos en descendant.', 'Se balancer quand on est suspendu.'],
+    mistakes: ['Cambrer le dos en descendant.', 'Laisser retomber les jambes.'],
+    tip: 'Suspendu à une barre, c’est l’exercice « Relevé de genoux suspendu ».',
   },
   'dead-bug': {
     how: [
@@ -677,6 +855,45 @@ export const GUIDES: Record<string, Guide> = {
     tip: 'Commence par de petites amplitudes, ou face à un mur qui arrête la roulette.',
   },
 
+  'crunch-velo': {
+    how: [
+      'Allongé sur le dos, mains près des tempes, jambes levées, genoux pliés.',
+      'Ramène un genou vers la poitrine en tournant le buste pour approcher le coude opposé.',
+      'Tends l’autre jambe en même temps, puis change de côté.',
+      'Garde le bas du dos au sol.',
+    ],
+    mistakes: ['Tirer sur la nuque.', 'Aller trop vite sans tourner le buste.'],
+    tip: 'Compte une répétition à chaque côté.',
+  },
+  'releve-genoux-suspendu': {
+    how: [
+      'Suspends-toi à une barre, bras tendus, épaules basses.',
+      'Monte les genoux vers la poitrine en enroulant le bassin.',
+      'Redescends lentement, sans te balancer.',
+    ],
+    mistakes: ['Se balancer pour prendre de l’élan.', 'Monter les genoux sans enrouler le bassin.'],
+    tip: 'Tu peux aussi le faire sur une chaise romaine, les avant-bras en appui.',
+  },
+  'bucheron-poulie': {
+    how: [
+      'De profil à la poulie haute, poignée tenue à deux mains, bras tendus.',
+      'Pieds écartés, genoux légèrement fléchis.',
+      'Tire la poignée en diagonale vers la hanche opposée en tournant le buste.',
+      'Reviens lentement, puis change de côté.',
+    ],
+    mistakes: ['Tirer avec les bras au lieu de tourner le buste.', 'Arrondir le dos.'],
+  },
+  burpees: {
+    how: [
+      'Debout, descends en squat et pose les mains au sol.',
+      'Saute les pieds en arrière pour être en position de pompe.',
+      'Ramène les pieds vers les mains d’un saut.',
+      'Remonte et termine par un petit saut, bras au-dessus de la tête.',
+    ],
+    mistakes: ['Laisser le bassin s’affaisser en position de pompe.', 'Atterrir jambes tendues.'],
+    tip: 'Plus facile : recule les pieds un par un, sans sauter.',
+  },
+
   // Cardio
   course: {
     how: ['Commence par 5 minutes de marche rapide.', 'Cours à une allure où tu peux encore parler.', 'Termine par quelques minutes de marche.'],
@@ -711,6 +928,15 @@ export const GUIDES: Record<string, Guide> = {
     how: ['Coudes près du corps, la corde tourne avec les poignets.', 'Saute juste assez haut pour la laisser passer, sur l’avant des pieds.'],
     mistakes: ['Sauter trop haut.', 'Faire tourner la corde avec les bras.'],
     tip: 'Commence par des séries de 30 secondes.',
+  },
+  'marche-inclinee': {
+    how: ['Règle la pente du tapis entre 5 et 12 %.', 'Marche d’un pas soutenu, buste droit.', 'Lâche les barres dès que tu peux.'],
+    mistakes: ['Se tenir aux barres, ce qui enlève une grande partie de l’effort.', 'Pente trop forte dès le début.'],
+    tip: 'Une bonne façon de dépenser de l’énergie sans courir.',
+  },
+  stepper: {
+    how: ['Monte sur les marches, mains posées légèrement sur les poignées.', 'Pose tout le pied à chaque marche.', 'Garde un rythme régulier, buste droit.'],
+    mistakes: ['S’appuyer de tout son poids sur les poignées.', 'Monter seulement sur la pointe des pieds.'],
   },
   natation: {
     how: ['Échauffe-toi avec quelques longueurs lentes.', 'Alterne les nages si tu le souhaites.', 'Respire régulièrement, sans bloquer ton souffle.'],

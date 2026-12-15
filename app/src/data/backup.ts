@@ -119,7 +119,7 @@ export const ROWS = {
   },
   exercises(v: Obj): Exercise | undefined {
     const name = str(v.name, 60), kind = oneOf(v.kind, ['strength', 'cardio'] as const)
-    const muscles = (x: unknown) => list(x, 14)?.filter((m): m is Muscle => MUSCLES.includes(m as Muscle)) ?? []
+    const muscles = (x: unknown) => list(x, MUSCLES.length)?.filter((m): m is Muscle => MUSCLES.includes(m as Muscle)) ?? []
     if (!id(v.id)?.startsWith('perso-') || !name || !kind) return
     return { id: id(v.id)!, name, kind, group: str(v.group, 40) ?? 'Mes exercices', primary: muscles(v.primary), secondary: muscles(v.secondary), custom: true }
   },

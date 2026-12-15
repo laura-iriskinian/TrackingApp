@@ -181,6 +181,19 @@ button { cursor: pointer; }
 .body-since { color: var(--ink); font-weight: 600; }
 .body-prev { justify-self: start; color: var(--mute); padding: 0; font-size: .85rem; }
 .m-val > .data:first-child { margin-right: 6px; }
+.body-period button { padding: 7px 2px; font-size: .8rem; white-space: nowrap; }
+.body-stats { margin: 0; }
+.body-hist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.body-hist-head .seg { flex: 0 1 220px; }
+.body-hist-head .seg button { padding: 7px 10px; font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.body-month { display: grid; gap: 6px; }
+.body-month + .body-month { margin-top: 8px; }
+.body-month h3 { margin: 6px 0 0; }
+.body-edit { border: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; }
+button.body-row { width: 100%; padding: 12px 0; border-left: 0; border-right: 0; border-bottom: 0; }
+.list > button.body-row:first-child { border-top: 0; padding-top: 0; }
+.body-all { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.body-all b { font: 600 .9rem var(--f-data); color: var(--ink); }
 
 /* Photos de progression */
 .ph-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

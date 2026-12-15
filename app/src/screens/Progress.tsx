@@ -116,10 +116,11 @@ function Exercises() {
 
           <section className="card">
             <h2>Historique</h2>
+            <p className="sub">{entries.length > 1 ? `Les ${entries.length} séances, de la plus récente à la plus ancienne.` : 'Une séance pour l’instant.'}</p>
             <div className="list">
-              {[...entries].reverse().slice(0, 12).map((x, i) => (
+              {[...entries].reverse().map((x, i) => (
                 <div key={i} className="li">
-                  <b>{longDate(x.date)}</b>
+                  <b>{longDate(x.date)} {x.date.slice(0, 4)}</b>
                   <span className="data" style={{ gridColumn: '1 / -1' }}>{entrySummary(x.entry, ex)}</span>
                 </div>
               ))}

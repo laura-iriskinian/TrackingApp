@@ -44,5 +44,41 @@ export function seriesOf(workouts: Workout[], exerciseId: string, m: ExMetric) {
   })
 }
 
-export const measureSeries = (measures: Measure[], kind: string) =>
-  [...measures].sort((a, b) => a.date.localeCompare(b.date)).flatMap(m => (m.values[kind] != null ? [{ x: m.date, y: m.values[kind] }] : []))
+// Une valeur par jour, dans l'ordre des dates. Si un jour a deux lignes (anciennes données), la plus récente l'emporte.
+export function measureSeries(measures: Measure[], kind: string) {
+  const byDay = new Map<string, number>()
+  for (const m of [...measures].sort((a, b) => a.date.localeCompare(b.date) || a.updatedAt - b.updatedAt)) {
+    if (m.values[kind] != null) byDay.set(m.date, m.values[kind])
+  }
+  return [...byDay].map(([x, y]) => ({ x, y }))
+}
+
+type Point = { x: string; y: number }
+
+// Historique complet, du plus récent au plus ancien, regroupé par mois.
+// Écart du mois : dernière valeur du mois moins dernière valeur du mois d'avant (ou première du mois, s'il n'y en a pas avant).
+export function monthlyHistory(pts: Point[]) {
+  const months: { month: string; points: Point[]; change: number | null }[] = []
+  let prevEnd: number | undefined
+  for (const p of pts) {
+    const k = p.x.slice(0, 7)
+    let m = months[months.length - 1]
+    if (!m || m.month !== k) {
+      if (m) prevEnd = m.points[m.points.length - 1].y
+      months.push((m = { month: k, points: [], change: null }))
+    }
+    m.points.push(p)
+    const from = prevEnd ?? m.points[0].y
+    m.change = prevEnd == null && m.points.length < 2 ? null : +(p.y - from).toFixed(1)
+  }
+  return months.reverse().map(m => ({ ...m, points: [...m.points].reverse() }))
+}
+
+// Points des derniers mois seulement (0 : tout)
+export function lastMonths(pts: Point[], months: number, today: string) {
+  if (!months) return pts
+  const d = new Date(today + 'T12:00:00')
+  d.setMonth(d.getMonth() - months)
+  const from = d.toISOString().slice(0, 10)
+  return pts.filter(p => p.x >= from)
+}
