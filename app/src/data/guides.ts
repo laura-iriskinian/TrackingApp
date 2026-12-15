@@ -932,7 +932,7 @@ export const GUIDES: Record<string, Guide> = {
   'marche-inclinee': {
     how: ['Règle la pente du tapis entre 5 et 12 %.', 'Marche d’un pas soutenu, buste droit.', 'Lâche les barres dès que tu peux.'],
     mistakes: ['Se tenir aux barres, ce qui enlève une grande partie de l’effort.', 'Pente trop forte dès le début.'],
-    tip: 'Une bonne façon de dépenser de l’énergie sans courir.',
+    tip: 'Note la pente à chaque changement (facultatif) : la durée de chaque palier se remplit toute seule.',
   },
   stepper: {
     how: ['Monte sur les marches, mains posées légèrement sur les poignées.', 'Pose tout le pied à chaque marche.', 'Garde un rythme régulier, buste droit.'],

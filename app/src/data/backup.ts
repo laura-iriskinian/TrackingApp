@@ -3,7 +3,7 @@
 import { db, DATA_TABLES, mergeIntoCatalog } from './db'
 import { migrateEntries, migrateItems, SET_TYPES } from './sets'
 import type {
-  Entry, Exercise, ExerciseNote, Food, Goal, KV, Measure, MeasureKind, Muscle, Plan, PlanItem, Profile, SetLog, SetPart, SetType, Template, Workout,
+  Entry, Exercise, ExerciseNote, Food, Goal, KV, Measure, MeasureKind, Muscle, Plan, PlanItem, Profile, SetLog, SetPart, Slope, SetType, Template, Workout,
 } from './types'
 import { MUSCLE_LABEL } from './exercises'
 import { convertLegacy, isLegacyExport } from './legacy'
@@ -32,14 +32,22 @@ function setPart(v: unknown): SetPart | undefined {
   return pick({ weight: num(v.weight, 0, 2000), reps: num(v.reps, 0, 1000) })
 }
 
+function slope(v: unknown): Slope | undefined {
+  if (!isObj(v) || num(v.pct, 0, 40) == null || (v.min != null && num(v.min, 0, 10000) == null)) return
+  return pick({ pct: num(v.pct, 0, 40)!, min: num(v.min, 0, 10000) })
+}
+
 function setLog(v: unknown): SetLog | undefined {
   if (!isObj(v)) return
+  const slopes = list(v.slopes, 100)?.map(slope)
+  if (v.slopes != null && (!slopes || slopes.some(p => !p))) return
   const parts = list(v.parts, 20)?.map(setPart)
   if (v.parts != null && (!parts || parts.some(p => !p))) return
   const left = v.left != null ? setPart(v.left) : undefined
   if (v.left != null && !left) return
   const out = pick({
     weight: num(v.weight, 0, 2000), reps: num(v.reps, 0, 1000), km: num(v.km, 0, 1000), min: num(v.min, 0, 10000),
+    slopes: slopes?.length ? slopes as Slope[] : undefined,
     type: oneOf(v.type, SET_TYPE_IDS), parts: parts?.length ? parts as SetPart[] : undefined, left, feel: oneOf(v.feel, ['easy', 'hard', 'max'] as const),
     rpe: num(v.rpe, 1, 10), rir: num(v.rir, 0, 20), done: v.done !== false,
   })

@@ -1,6 +1,7 @@
 import { isWork, sidesOf } from '../data/sets'
 import type { Measure, SetLog, Workout } from '../data/types'
 import { volume } from './summary'
+import { avgIncline } from './slopes'
 
 // Charge maximale estimée sur une répétition (formule d'Epley), pour comparer des séries aux répétitions différentes
 export const e1rm = (s: SetLog) =>
@@ -33,13 +34,14 @@ export function recordBeaten(before: SetLog[], s: SetLog): 'weight' | 'e1rm' | n
   return null
 }
 
-export type ExMetric = 'weight' | 'volume' | 'e1rm' | 'km' | 'min'
+export type ExMetric = 'weight' | 'volume' | 'e1rm' | 'km' | 'min' | 'incline'
 
 // Une valeur par séance, dans l'ordre des dates
 export function seriesOf(workouts: Workout[], exerciseId: string, m: ExMetric) {
   return [...workouts].sort((a, b) => a.date.localeCompare(b.date)).flatMap(w => {
     const sets = w.entries.filter(e => e.exerciseId === exerciseId).flatMap(e => e.sets)
-    const y = m === 'volume' ? volume(sets) : bestOf(sets)[m]
+    const inclines = sets.map(avgIncline).filter(n => n > 0)
+    const y = m === 'volume' ? volume(sets) : m === 'incline' ? (inclines.length ? Math.max(...inclines) : 0) : bestOf(sets)[m]
     return y > 0 ? [{ x: w.date, y }] : []
   })
 }

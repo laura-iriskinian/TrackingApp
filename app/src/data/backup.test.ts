@@ -8,6 +8,7 @@ beforeEach(async () => { await eraseAll() })
 
 const fill = async () => {
   await db.workouts.add({ id: 'w1', date: '2026-10-01', forDate: '2026-09-30', exerciseIds: ['squat'], updatedAt: 1, entries: [{ exerciseId: 'squat', group: 'g1', sets: [{ weight: 60, reps: 8, type: 'warmup', feel: 'easy', done: true }] }] })
+  await db.workouts.add({ id: 'w2', date: '2026-10-03', exerciseIds: ['marche-inclinee'], updatedAt: 1, entries: [{ exerciseId: 'marche-inclinee', sets: [{ min: 30, slopes: [{ pct: 6, min: 10 }, { pct: 12 }], done: true }] }] })
   await db.measures.add({ id: 'm1', date: '2026-10-01', values: { weight: 61 }, updatedAt: 1 })
   await db.measureKinds.add({ id: 'perso-mollet', name: 'Mollet', unit: 'cm' })
   await db.templates.add({ id: 't1', title: 'Haut', days: [2, 4], items: [{ exerciseId: 'tractions', sets: 2, types: ['warmup', null] }], updatedAt: 1 })

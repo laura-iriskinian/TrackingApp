@@ -1,3 +1,4 @@
+import { slopeText } from './slopes'
 import type { Entry, Exercise, Muscle, PlanItem, SetLog } from '../data/types'
 import { fmtNum } from './dates'
 import { isWork, sidesOf, typeShort, typesSummary } from '../data/sets'
@@ -28,6 +29,7 @@ export function entrySummary(e: Entry, ex?: Exercise): string {
       s.km ? fmtNum(s.km) + ' km' : '',
       s.min ? fmtNum(s.min) + ' min' : '',
       s.km && s.min ? pace(s.min, s.km) : '',
+      slopeText(s),
     ].filter(Boolean).join(' · ')).join(' / ')
   }
   const timed = isTimed(ex)

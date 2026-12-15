@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { allExercises, db } from '../data/db'
-import { MUSCLE_LABEL } from '../data/exercises'
+import { hasIncline, MUSCLE_LABEL } from '../data/exercises'
 import type { Workout } from '../data/types'
 import { fmtNum, fmtThousands, longDate } from '../lib/dates'
 import { bestOf, seriesOf, setsOf, type ExMetric } from '../lib/records'
@@ -60,7 +60,7 @@ function Exercises() {
   const entries = history.map(w => ({ date: w.date, entry: w.entries.find(e => e.exerciseId === id)! })).filter(x => x.entry)
   const cardio = ex?.kind === 'cardio'
   const best = bestOf(setsOf(history, id))
-  const metrics = METRICS[cardio ? 'cardio' : 'strength']
+  const metrics = cardio && hasIncline(ex) ? [...METRICS.cardio, { id: 'incline' as const, label: 'Inclinaison', unit: '%' }] : METRICS[cardio ? 'cardio' : 'strength']
   const m = metrics.find(x => x.id === metric) ?? metrics[0]
   const fmt = m.id === 'volume' ? fmtThousands : (n: number) => fmtNum(Math.round(n * 10) / 10)
 
@@ -111,6 +111,7 @@ function Exercises() {
             </div>
             <LineChart points={seriesOf(history, id, m.id)} unit={m.unit} format={fmt}
               label={`${m.label} sur ${ex.name}, séance par séance`} />
+            {m.id === 'incline' && <p className="data">Inclinaison moyenne de chaque séance, pondérée par la durée de chaque palier quand elle est notée.</p>}
             {m.id === 'e1rm' && <p className="data">Charge que tu pourrais soulever une fois, estimée à partir de tes séries. Utile pour comparer des séries aux répétitions différentes.</p>}
           </section>
 

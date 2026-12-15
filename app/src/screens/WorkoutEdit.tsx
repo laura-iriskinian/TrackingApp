@@ -5,7 +5,9 @@ import { buildEntry, lastSets } from '../data/session'
 import { sessionForDay } from '../data/routines'
 import type { Entry, Exercise, SetLog, SetType } from '../data/types'
 import { hasParts, SET_TYPES } from '../data/sets'
-import { isTimed, sideName, sideOf } from '../data/exercises'
+import { hasIncline, isTimed, sideName, sideOf } from '../data/exercises'
+import { cleanSlopes } from '../lib/slopes'
+import { rowsToSlopes, slopeRows, Slopes, type SlopeRow } from '../components/Slopes'
 import { deleteWorkout, saveWorkout } from '../data/workouts'
 import { addDays, fmtNum, longDate, today, weekday } from '../lib/dates'
 import { ExercisePicker } from '../components/ExercisePicker'
@@ -16,7 +18,7 @@ import './Session.css'
 // Les champs sont gardés en texte pendant la saisie, pour accepter « 62, » le temps de taper « 62,5 »
 type Field = 'weight' | 'reps' | 'km' | 'min'
 // set : la série d'origine, pour garder type et ressenti. left : côté gauche, quand chaque côté est noté à part
-type Row = Partial<Record<Field, string>> & { set: SetLog; parts?: PartRow[]; left?: PartRow }
+type Row = Partial<Record<Field, string>> & { set: SetLog; parts?: PartRow[]; left?: PartRow; slopes?: SlopeRow[] }
 interface DraftEntry { exerciseId: string; group?: string; sets: Row[] }
 interface Draft { date: string; title?: string; entries: DraftEntry[] }
 
@@ -31,14 +33,17 @@ const fmt = (n?: number) => (n != null ? fmtNum(n) : '')
 const toRow = (s: SetLog): Row => ({
   set: s, parts: partRows(s.type, s.parts, s), ...Object.fromEntries(FIELDS.filter(k => s[k] != null).map(k => [k, fmtNum(s[k]!)])),
   ...(s.left ? { left: { weight: fmt(s.left.weight), reps: fmt(s.left.reps) } } : {}),
+  ...(s.slopes?.length ? { slopes: slopeRows(s.slopes) } : {}),
 })
-const toSet = ({ set, parts, left, ...r }: Row): SetLog => {
+const toSet = ({ set, parts, left, slopes, ...r }: Row): SetLog => {
   const out: SetLog = { ...set, done: true }
   for (const k of FIELDS) { const n = toNum(r[k]); if (n != null) out[k] = n; else delete out[k] }
   const steps = rowsToParts(parts ?? [])
   if (steps.length) out.parts = steps; else delete out.parts
   const side = left && !hasParts(set.type) ? rowsToParts([left])[0] : undefined
   if (side) out.left = side; else delete out.left
+  const sl = cleanSlopes(rowsToSlopes(slopes ?? []))
+  if (sl) out.slopes = sl; else delete out.slopes
   return out
 }
 const toEntries = (d: Draft): Entry[] => d.entries.map(e => ({ ...(e.group ? { group: e.group } : {}), exerciseId: e.exerciseId, sets: e.sets.map(toSet) }))
@@ -105,6 +110,8 @@ export function WorkoutEdit({ id, date, onClose }: { id?: string; date?: string;
     }) }))
   const patchParts = (ei: number, si: number, parts: PartRow[]) =>
     patchEntry(ei, e => ({ ...e, sets: e.sets.map((r, j) => (j === si ? { ...r, parts } : r)) }))
+  const patchSlopes = (ei: number, si: number, slopes: SlopeRow[]) =>
+    patchEntry(ei, e => ({ ...e, sets: e.sets.map((r, j) => (j === si ? { ...r, slopes } : r)) }))
   const patchLeft = (ei: number, si: number, k: keyof PartRow, v: string) =>
     patchEntry(ei, e => ({ ...e, sets: e.sets.map((r, j) => (j === si && r.left ? { ...r, left: { ...r.left, [k]: v } } : r)) }))
   // Chaque côté à part : le côté gauche part des valeurs de la série ; sinon il est retiré
@@ -187,6 +194,11 @@ export function WorkoutEdit({ id, date, onClose }: { id?: string; date?: string;
                   {hasParts(r.set.type) && (
                     <div className="edit-parts">
                       <SetParts type={r.set.type} rows={r.parts ?? []} start={{ weight: toNum(r.weight), reps: toNum(r.reps) }} onChange={p => patchParts(ei, si, p)} />
+                    </div>
+                  )}
+                  {cardio && hasIncline(ex) && (
+                    <div className="edit-parts">
+                      <Slopes rows={r.slopes ?? []} onChange={sl => patchSlopes(ei, si, sl)} />
                     </div>
                   )}
                   {limb && r.left && !hasParts(r.set.type) && (

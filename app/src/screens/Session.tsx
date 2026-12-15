@@ -6,7 +6,9 @@ import {
   nextSetIndex, REST_CHOICES, restAfter, restLabel, saveSession, type ActiveSession,
 } from '../data/session'
 import { effortLabel, FEELS, hasParts, isWork, newGroupId, SET_TYPES, typeShort } from '../data/sets'
-import { isTimed, MUSCLE_LABEL, sideName, sideOf } from '../data/exercises'
+import { hasIncline, inclineFirst, isTimed, MUSCLE_LABEL, sideName, sideOf } from '../data/exercises'
+import { cleanSlopes, slopeText } from '../lib/slopes'
+import { rowsToSlopes, slopeRows, Slopes, type SlopeRow } from '../components/Slopes'
 import { alternatives, suggestNext, warmupSets } from '../lib/coach'
 import { PlatesSheet } from '../components/Plates'
 import type { Entry, Exercise, Profile, SetLog, SetType, Workout } from '../data/types'
@@ -242,7 +244,7 @@ function nextLabel(s: ActiveSession, exById: (id: string) => Exercise | undefine
   if (!e || i < 0) return ''
   const x = e.sets[i], ex = exById(e.exerciseId)
   const val = ex?.kind === 'cardio'
-    ? [x.km != null && fmtNum(x.km) + ' km', x.min != null && fmtNum(x.min) + ' min'].filter(Boolean).join(' · ')
+    ? [x.km != null && fmtNum(x.km) + ' km', x.min != null && fmtNum(x.min) + ' min', slopeText(x)].filter(Boolean).join(' · ')
     : [x.weight != null && fmtNum(x.weight) + ' kg', x.reps != null && x.reps + (isTimed(ex) ? ' s' : ' rép.')].filter(Boolean).join(' × ')
   return `${ex?.name ?? 'Exercice'} · série ${i + 1}${val ? ' · ' + val : ''}`
 }
@@ -272,6 +274,7 @@ function Current({ s, entry, ex, effortMode, barKg, onValidate, onPatch, onLink,
       ]
   const [vals, setVals] = useState<Record<string, string>>({})
   const [parts, setParts] = useState<PartRow[]>([])
+  const [slopes, setSlopes] = useState<SlopeRow[]>([])
   const [effort, setEffort] = useState<Pick<SetLog, 'feel' | 'rpe' | 'rir'>>({})
   // Exercice fait un côté à la fois : chaque côté peut être noté à part (le droit dans vals, le gauche dans lvals)
   const limb = cardio ? undefined : sideOf(ex)
@@ -284,6 +287,7 @@ function Current({ s, entry, ex, effortMode, barKg, onValidate, onPatch, onLink,
     setLvals({ weight: l?.weight != null ? fmtNum(l.weight) : '', reps: l?.reps != null ? fmtNum(l.reps) : '' })
     setType(set?.type)
     setParts(partRows(set?.type, set?.parts, { weight: set?.weight, reps: set?.reps }))
+    setSlopes(set?.slopes?.length ? slopeRows(set.slopes) : inclineFirst(ex) ? [{ pct: '', min: '' }] : [])
     setEffort({})
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [si, entry.sets.length])
@@ -293,7 +297,24 @@ function Current({ s, entry, ex, effortMode, barKg, onValidate, onPatch, onLink,
   const values: Omit<SetLog, 'done'> = Object.fromEntries(fields.map(f => [f.k, toNum(vals[f.k] ?? '')]))
   const sided = !!limb && split && !hasParts(type)
   if (sided) values.left = { weight: toNum(lvals.weight ?? ''), reps: toNum(lvals.reps ?? '') }
-  const canValidate = cardio ? values.km != null || values.min != null : values.reps != null && (!sided || values.left?.reps != null)
+  // Inclinaison : gardée dans la séance à chaque changement, pour ne rien perdre si l'app est fermée pendant la marche
+  const changeSlopes = (rows: SlopeRow[]) => {
+    setSlopes(rows)
+    const clean = rowsToSlopes(rows)
+    onPatch(e => ({ ...e, sets: e.sets.map((x, j) => (j === si ? { ...x, slopes: clean.length ? clean : undefined } : x)) }))
+  }
+  // À la validation : le dernier palier sans durée prend le temps écoulé, et la durée totale, si elle manque, est la somme des paliers
+  const finalSlopes = () => {
+    const list = rowsToSlopes(slopes)
+    const last = list[list.length - 1]
+    if (values.min == null && last && last.min == null && last.t) {
+      const m = Math.round((Date.now() - last.t) / 60000)
+      if (m >= 1 && m <= 300) last.min = m
+    }
+    const total = list.length && list.every(x => x.min != null) ? list.reduce((a, x) => a + x.min!, 0) : undefined
+    return { slopes: cleanSlopes(list), min: values.min ?? total }
+  }
+  const canValidate = cardio ? values.km != null || values.min != null || rowsToSlopes(slopes).length > 0 : values.reps != null && (!sided || values.left?.reps != null)
   const toggleSplit = () => {
     if (!split) setLvals({ weight: vals.weight ?? '', reps: vals.reps ?? '' }) // on part des mêmes valeurs que l'autre côté
     setSplit(!split)
@@ -360,7 +381,7 @@ function Current({ s, entry, ex, effortMode, barKg, onValidate, onPatch, onLink,
             <li key={i} className={x.done ? 'done' : i === si ? 'now' : ''}>
               <span className="data">{i + 1}</span>
               <span>{cardio
-                ? [x.km != null && fmtNum(x.km) + ' km', x.min != null && fmtNum(x.min) + ' min'].filter(Boolean).join(' · ') || '—'
+                ? [x.km != null && fmtNum(x.km) + ' km', x.min != null && fmtNum(x.min) + ' min', slopeText(x)].filter(Boolean).join(' · ') || '—'
                 : setLine(x, timed)}
                 {tag && <span className="set-tag">{tag}</span>}</span>
               {x.done
@@ -408,9 +429,10 @@ function Current({ s, entry, ex, effortMode, barKg, onValidate, onPatch, onLink,
               {split ? 'Mêmes valeurs des deux côtés' : limb === 'côté' ? 'Noter chaque côté à part' : `Noter chaque ${limb} à part`}
             </button>
           )}
+          {cardio && hasIncline(ex) && <Slopes rows={slopes} live onChange={changeSlopes} />}
           {hasParts(type) && <SetParts type={type} rows={parts} start={{ weight: values.weight, reps: values.reps }} onChange={setParts} />}
           {effortMode !== 'off' && <EffortPicker mode={effortMode} value={effort} onChange={setEffort} />}
-          <button className="btn go" disabled={!canValidate} onClick={() => onValidate(ei, si, { ...values, type, parts: cleanParts.length ? cleanParts : undefined, left: sided ? values.left : undefined, ...effort })}>
+          <button className="btn go" disabled={!canValidate} onClick={() => onValidate(ei, si, { ...values, ...(cardio ? finalSlopes() : {}), type, parts: cleanParts.length ? cleanParts : undefined, left: sided ? values.left : undefined, ...effort })}>
             Valider la série {si + 1}
           </button>
         </div>

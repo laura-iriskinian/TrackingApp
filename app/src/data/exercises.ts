@@ -9,6 +9,12 @@ const C = (id: string, name: string, primary: Muscle[], secondary: Muscle[] = []
 const TIMED_IDS = ['gainage', 'gainage-lateral', 'chaise']
 export const isTimed = (ex?: Pick<Exercise, 'id'>) => !!ex && TIMED_IDS.includes(ex.id)
 
+// Cardio sur tapis : l'inclinaison peut être notée, avec un palier à chaque changement.
+// Proposée d'office pour la marche inclinée, sur demande pour la course et la marche.
+const INCLINE_IDS = ['marche-inclinee', 'course', 'marche']
+export const hasIncline = (ex?: Pick<Exercise, 'id'>) => !!ex && INCLINE_IDS.includes(ex.id)
+export const inclineFirst = (ex?: Pick<Exercise, 'id'>) => ex?.id === 'marche-inclinee'
+
 // Exercices faits un côté à la fois : chaque côté peut être noté à part, si on le souhaite
 const ONE_SIDE: Record<string, 'bras' | 'jambe' | 'côté'> = {
   'rowing-haltere': 'bras', 'kickback-triceps': 'bras', 'elevations-laterales-poulie': 'bras', 'curl-halteres': 'bras', 'curl-marteau': 'bras',

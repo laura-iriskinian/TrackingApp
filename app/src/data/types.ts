@@ -33,11 +33,20 @@ export interface SetPart {
   reps?: number
 }
 
+// Palier d'inclinaison sur un tapis : pente en %, minutes passées à cette pente (facultatives).
+// t : heure de début du palier, gardée seulement pendant la séance pour remplir les minutes toute seule.
+export interface Slope {
+  pct: number
+  min?: number
+  t?: number
+}
+
 export interface SetLog {
   weight?: number
   reps?: number
   km?: number
   min?: number
+  slopes?: Slope[] // cardio sur tapis : inclinaison, un palier par changement
   type?: SetType
   parts?: SetPart[] // étapes après la première, pour les séries dégressives et rest-pause
   left?: SetPart // côté gauche, noté à part sur un exercice fait un côté à la fois : weight et reps sont alors le côté droit
